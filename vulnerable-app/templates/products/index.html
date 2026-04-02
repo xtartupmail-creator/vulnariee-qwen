@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Products - VulnerableApp{% endblock %}
+
+{% block content %}
+<h1>Products</h1>
+
+<div class="feature-grid">
+    {% if products %}
+        {% for product in products %}
+        <div class="card">
+            <h3>{{ product.name }}</h3>
+            <p>{{ product.description }}</p>
+            <p class="price"><strong>${{ "%.2f"|format(product.price) }}</strong></p>
+            <p>Stock: {{ product.stock }} | Category: {{ product.category }}</p>
+            <button class="btn btn-primary">Add to Cart</button>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No products available.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - VulnerableApp{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>{{ post.title }}</h1>
+    <small>
+        By {{ post.author.username }} | 
+        {{ post.created_at.strftime('%Y-%m-%d') }} | 
+        {{ post.view_count }} views
+    </small>
+    
+    <hr style="margin: 1rem 0;">
+    
+    <div class="post-content">
+        {{ post.content | safe }}
+    </div>
+</div>
+
+<div class="card">
+    <h3>Comments ({{ comments|length }})</h3>
+    
+    {% if comments %}
+        {% for comment in comments %}
+        <div style="border-bottom: 1px solid #eee; padding: 1rem 0;">
+            <p>{{ comment.content }}</p>
+            <small>By {{ comment.author.username }} on {{ comment.created_at.strftime('%Y-%m-%d') }}</small>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No comments yet.</p>
+    {% endif %}
+    
+    {% if current_user.is_authenticated %}
+    <form method="POST" action="{{ url_for('add_comment', post_id=post.id) }}" style="margin-top: 1.5rem;">
+        <div class="form-group">
+            <label for="content">Add a Comment</label>
+            <textarea id="content" name="content" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Post Comment</button>
+    </form>
+    {% else %}
+    <p><a href="{{ url_for('login') }}">Login</a> to post a comment.</p>
+    {% endif %}
+</div>
+
+<a href="{{ url_for('posts') }}" class="btn btn-secondary">Back to Posts</a>
+{% endblock %}

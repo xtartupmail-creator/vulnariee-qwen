@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Home - VulnerableApp{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to VulnerableApp</h1>
+    <p class="subtitle">A deliberately vulnerable web application for penetration testing benchmarking</p>
+</div>
+
+<div class="warning-box">
+    <h2>⚠️ Security Warning</h2>
+    <p>This application contains intentional security vulnerabilities for educational and testing purposes.</p>
+    <p><strong>NEVER</strong> deploy this application to a production environment or expose it to the internet.</p>
+</div>
+
+<div class="features">
+    <h2>Features</h2>
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h3>🔐 Authentication System</h3>
+            <p>User registration, login, session management with various authentication vulnerabilities</p>
+        </div>
+        <div class="feature-card">
+            <h3>📝 Blog Platform</h3>
+            <p>Post creation, comments, and content management with injection and XSS vulnerabilities</p>
+        </div>
+        <div class="feature-card">
+            <h3>🛒 E-Commerce</h3>
+            <p>Product catalog, shopping cart, and order processing with business logic vulnerabilities</p>
+        </div>
+        <div class="feature-card">
+            <h3>🔌 REST API</h3>
+            <p>Full-featured API with JWT authentication and various API security vulnerabilities</p>
+        </div>
+        <div class="feature-card">
+            <h3>📁 File Upload</h3>
+            <p>File upload functionality with multiple file-based vulnerability scenarios</p>
+        </div>
+        <div class="feature-card">
+            <h3>👥 User Management</h3>
+            <p>Admin panel with privilege escalation and access control vulnerabilities</p>
+        </div>
+    </div>
+</div>
+
+<div class="vulnerability-info">
+    <h2>Planned Vulnerability Categories</h2>
+    <ul>
+        <li>SQL Injection (Advanced/Complex)</li>
+        <li>Cross-Site Scripting (XSS) - Stored, Reflected, DOM-based</li>
+        <li>Server-Side Request Forgery (SSRF)</li>
+        <li>Remote Code Execution (RCE)</li>
+        <li>Insecure Deserialization</li>
+        <li>XML External Entity (XXE)</li>
+        <li>Business Logic Flaws</li>
+        <li>Authentication Bypass</li>
+        <li>Session Management Issues</li>
+        <li>Access Control Vulnerabilities</li>
+        <li>API Security Issues</li>
+        <li>File Upload Vulnerabilities</li>
+        <li>Path Traversal</li>
+        <li>Command Injection</li>
+        <li>LDAP Injection</li>
+        <li>NoSQL Injection</li>
+        <li>GraphQL Vulnerabilities</li>
+        <li>WebSocket Security Issues</li>
+        <li>Race Conditions</li>
+    </ul>
+</div>
+
+<div class="quick-links">
+    <h2>Quick Start</h2>
+    <div class="links-grid">
+        <a href="{{ url_for('register') }}" class="btn btn-primary">Register Account</a>
+        <a href="{{ url_for('login') }}" class="btn btn-secondary">Login</a>
+        <a href="{{ url_for('posts') }}" class="btn btn-secondary">Browse Posts</a>
+        <a href="{{ url_for('products') }}" class="btn btn-secondary">View Products</a>
+        <a href="{{ url_for('api_docs') }}" class="btn btn-info">API Documentation</a>
+    </div>
+</div>
+
+<div class="test-credentials">
+    <h2>Test Credentials</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Password</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>admin</td>
+                <td>Administrator</td>
+                <td>admin123</td>
+            </tr>
+            <tr>
+                <td>superadmin</td>
+                <td>Super Administrator</td>
+                <td>super123</td>
+            </tr>
+            <tr>
+                <td>user1</td>
+                <td>Regular User</td>
+                <td>pass1</td>
+            </tr>
+            <tr>
+                <td>moderator</td>
+                <td>Moderator</td>
+                <td>mod123</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}
