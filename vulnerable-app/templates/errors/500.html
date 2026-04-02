@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}500 Internal Server Error - VulnerableApp{% endblock %}
+
+{% block content %}
+<div class="hero" style="text-align: center; background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);">
+    <h1>500</h1>
+    <p class="subtitle">Internal Server Error</p>
+    <p>Something went wrong on our end. Please try again later.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary" style="margin-top: 1rem;">Go Home</a>
+</div>
+{% endblock %}

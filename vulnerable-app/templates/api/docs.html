@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}API Documentation - VulnerableApp{% endblock %}
+
+{% block content %}
+<h1>API Documentation</h1>
+
+<div class="card">
+    <h2>Overview</h2>
+    <p>The VulnerableApp API provides programmatic access to the application's features. The API uses JWT authentication and returns JSON responses.</p>
+    
+    <h3>Base URL</h3>
+    <pre><code>http://localhost:5000/api/v1</code></pre>
+    
+    <h3>Authentication</h3>
+    <p>Include the JWT token in the Authorization header:</p>
+    <pre><code>Authorization: Bearer &lt;your_jwt_token&gt;</code></pre>
+</div>
+
+<div class="card">
+    <h2>Authentication Endpoints</h2>
+    
+    <h3>POST /auth/login</h3>
+    <p>Authenticate user and receive JWT token</p>
+    <pre><code>{
+  "username": "admin",
+  "password": "admin123"
+}</code></pre>
+
+    <h3>POST /auth/register</h3>
+    <p>Register a new user account</p>
+    
+    <h3>POST /auth/refresh</h3>
+    <p>Refresh an expired JWT token</p>
+</div>
+
+<div class="card">
+    <h2>User Endpoints</h2>
+    
+    <h3>GET /users</h3>
+    <p>List all users (Admin only)</p>
+    
+    <h3>GET /users/&lt;id&gt;</h3>
+    <p>Get user details</p>
+    
+    <h3>PUT /users/&lt;id&gt;</h3>
+    <p>Update user information</p>
+    
+    <h3>DELETE /users/&lt;id&gt;</h3>
+    <p>Delete a user (Admin only)</p>
+</div>
+
+<div class="card">
+    <h2>Post Endpoints</h2>
+    
+    <h3>GET /posts</h3>
+    <p>List all published posts</p>
+    
+    <h3>GET /posts/&lt;id&gt;</h3>
+    <p>Get a specific post</p>
+    
+    <h3>POST /posts</h3>
+    <p>Create a new post (Authenticated users)</p>
+    
+    <h3>PUT /posts/&lt;id&gt;</h3>
+    <p>Update a post (Author only)</p>
+    
+    <h3>DELETE /posts/&lt;id&gt;</h3>
+    <p>Delete a post (Author or Admin)</p>
+</div>
+
+<div class="card">
+    <h2>Product Endpoints</h2>
+    
+    <h3>GET /products</h3>
+    <p>List all products</p>
+    
+    <h3>GET /products/&lt;id&gt;</h3>
+    <p>Get product details</p>
+    
+    <h3>POST /products</h3>
+    <p>Create a new product (Admin only)</p>
+    
+    <h3>PUT /products/&lt;id&gt;</h3>
+    <p>Update a product (Admin only)</p>
+    
+    <h3>DELETE /products/&lt;id&gt;</h3>
+    <p>Delete a product (Admin only)</p>
+</div>
+
+<div class="card">
+    <h2>Order Endpoints</h2>
+    
+    <h3>GET /orders</h3>
+    <p>List user's orders</p>
+    
+    <h3>POST /orders</h3>
+    <p>Create a new order</p>
+    
+    <h3>GET /orders/&lt;id&gt;</h3>
+    <p>Get order details</p>
+</div>
+
+<div class="card">
+    <h2>Search Endpoint</h2>
+    
+    <h3>GET /search</h3>
+    <p>Search across posts, products, and users</p>
+    <p>Parameters: <code>q</code> (query), <code>type</code> (post/product/user/all)</p>
+</div>
+
+<div class="warning-box">
+    <h3>⚠️ Security Testing Notes</h3>
+    <p>This API intentionally contains various security vulnerabilities for testing purposes:</p>
+    <ul>
+        <li>Weak JWT secret key</li>
+        <li>Insecure token generation</li>
+        <li>Missing rate limiting</li>
+        <li>Insufficient input validation</li>
+        <li>SQL injection possibilities</li>
+        <li>IDOR vulnerabilities</li>
+        <li>Broken access control</li>
+    </ul>
+</div>
+{% endblock %}
